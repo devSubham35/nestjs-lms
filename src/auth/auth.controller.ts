@@ -1,9 +1,9 @@
 import { AuthGuard } from './auth.guard';
 import { AuthService } from './auth.service';
 import { UserLoginDto } from './dto/auth.dto';
+import { UserService } from 'src/user/user.service';
 import { CreateUserDto } from 'src/user/dto/user.dto';
 import { Body, Controller, Get, Post, Request, UseGuards } from '@nestjs/common';
-import { UserService } from 'src/user/user.service';
 
 @Controller('auth')
 export class AuthController {

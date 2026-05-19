@@ -47,11 +47,11 @@ export class AuthService {
             throw new ConflictException("Invalid credentials")
         }
 
-        const payload = { sub: user._id }
+        const payload = { sub: user._id, role: user.role }
         const token = await this.jwtService.signAsync(payload)
 
         return {
-            data: { access_token: token },
+            data: { access_token: token, role: user.role },
             success: true,
             ststus_code: 200,
             message: "Logged in successfully",
