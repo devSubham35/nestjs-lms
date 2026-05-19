@@ -1,5 +1,5 @@
 import { AuthService } from './auth.service';
-import { UserRegisterDto } from './authTypes.dto';
+import { CreateUserDto } from 'src/user/dto/user.dto';
 import { Body, Controller, Post } from '@nestjs/common';
 
 @Controller('auth')
@@ -10,7 +10,7 @@ export class AuthController {
     }
 
     @Post("/register")
-    UserRegisterController(@Body() UserRegisterDto: UserRegisterDto) {
+    UserRegisterController(@Body() UserRegisterDto: CreateUserDto) {
         return this.authService.registerUser(UserRegisterDto)
     }
 }

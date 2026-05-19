@@ -1,9 +1,15 @@
 import { Injectable } from '@nestjs/common';
-import { UserRegisterDto } from './authTypes.dto';
+import { UserService } from 'src/user/user.service';
+import { CreateUserDto } from 'src/user/dto/user.dto';
 
 @Injectable()
 export class AuthService {
-    registerUser(UserRegisterDto: UserRegisterDto){
+
+    constructor(private readonly userService: UserService){
+        this.userService = userService
+    }
+
+    async registerUser(UserRegisterDto: CreateUserDto){
 
         /// 1. check user already exist or not
         /// 2. hash the password
@@ -11,10 +17,12 @@ export class AuthService {
         /// 4. generate jwt token
         /// 5. Send token into response
 
+        const res = await this.userService.createUser(UserRegisterDto)
+
         return { 
+            data: res,
             success: true,
             ststus_code: 201,
-            data: UserRegisterDto,
             message: "User registered",
          }
     }
