@@ -19,18 +19,27 @@ export class UserService {
                 full_name: CreateUserDto.full_name,
             })
             return newUser
-            
+
         } catch (error) {
 
             const DUPLICATE_KEY_CODE = 11000
             const err = error as { code: number }
 
-            if(err.code === DUPLICATE_KEY_CODE){
+            if (err.code === DUPLICATE_KEY_CODE) {
                 throw new ConflictException("Email already exist")
             }
 
             throw err
         }
 
+    }
+
+    async findUser(email: string) {
+        try {
+            const user = await this.userModel.findOne({ email })
+            return user
+        } catch (error) {
+            throw error
+        }
     }
 }

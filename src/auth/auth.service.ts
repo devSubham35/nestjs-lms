@@ -1,8 +1,9 @@
 import bcrypt from "bcrypt"
 import { JwtService } from "@nestjs/jwt";
-import { Injectable } from '@nestjs/common';
+import { UserLoginDto } from "./dto/auth.dto";
 import { UserService } from 'src/user/user.service';
 import { CreateUserDto } from 'src/user/dto/user.dto';
+import { ConflictException, Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AuthService {
@@ -29,6 +30,31 @@ export class AuthService {
             success: true,
             ststus_code: 201,
             message: "User registered successfully",
+        }
+    }
+
+    async loginUser(UserLoginDto: UserLoginDto) {
+
+        const user = await this.userService.findUser(UserLoginDto.email)
+
+        if(!user){
+            throw new ConflictException("User not found")
+        }
+        
+        const isPasswordMatched = await bcrypt.compare(UserLoginDto.password, user.password)
+        
+        if(!isPasswordMatched){
+            throw new ConflictException("Invalid credentials")
+        }
+
+        const payload = { sub: user._id }
+        const token = await this.jwtService.signAsync(payload)
+
+        return {
+            data: { access_token: token },
+            success: true,
+            ststus_code: 200,
+            message: "Logged in successfully",
         }
     }
 }
